@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Saylani Campus Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .wrapper {
+            display: flex;
+            width: 100%;
+        }
+
+        #sidebar {
+            width: var(--sidebar-width);
+            background: #fff;
+            min-height: 100vh;
+            transition: all 0.3s;
+            position: fixed;
+            z-index: 1000;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        #sidebar .sidebar-header {
+            padding: 20px;
+            background: color-mix(in srgb, var(--primary-color), white 90%);
+            color: var(--primary-color);
+            border-bottom: 1px solid #eee;
+        }
+
+        #sidebar ul.components {
+            padding: 20px 0;
+        }
+
+        #sidebar ul li {
+            padding: 10px 20px;
+        }
+
+        #sidebar ul li a {
+            padding: 10px;
+            font-size: 1.1em;
+            display: block;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        #sidebar ul li a:hover,
+        #sidebar ul li a.active {
+            color: #fff;
+            background: var(--primary-color);
+        }
+
+        #sidebar ul li a i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        #content {
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .event-card-img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                margin-left: -250px;
+            }
+
+            #sidebar.active {
+                margin-left: 0;
+            }
+
+            #content {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h3>Saylani Portal</h3>
+            </div>
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="lost-found.html"><i class="fas fa-search-location"></i> Lost & Found</a>
+                </li>
+                <li>
+                    <a href="complaint.html"><i class="fas fa-clipboard-list"></i> Complaints</a>
+                </li>
+                <li>
+                    <a href="events.html" class="active"><i class="fas fa-calendar-alt"></i> Events</a>
+                </li>
+                <li>
+                    <a href="admin.html"><i class="fas fa-user-shield"></i> Admin View</a>
+                </li>
+                <li>
+                    <a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 rounded shadow-sm d-md-none">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <h2 class="mb-4">Upcoming Events</h2>
+
+            <!-- Featured Event -->
+            <div class="card mb-4 overflow-hidden border-0 shadow-sm">
+                <div class="row g-0">
+                    <div class="col-md-8 position-relative">
+                        <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&q=80&w=1000"
+                            class="img-fluid h-100 object-fit-cover" alt="Community Cleanup">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4"
+                            style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                            <h3 class="text-white">Community Cleanup Drive</h3>
+                            <p class="text-white mb-0"><i class="fas fa-calendar me-2"></i> Saturday, 22th June &bull;
+                                <i class="fas fa-map-marker-alt ms-2 me-1"></i> City Park</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 bg-white p-4 d-flex flex-column justify-content-center">
+                        <h5>Join us for a greener campus!</h5>
+                        <p class="text-muted">We are organizing a cleanup drive to make our campus and surrounding areas
+                            cleaner and greener. Refreshments will be provided.</p>
+                        <button class="btn btn-success btn-lg w-100 mt-2">Register Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=600"
+                            class="card-img-top event-card-img" alt="Tech Workshop">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title mb-0">Tech Workshop</h5>
+                                <span class="badge bg-primary">June 5</span>
+                            </div>
+                            <p class="card-text text-muted">Learn the latest in web development and AI technologies from
+                                industry experts.</p>
+                            <a href="#" class="btn btn-outline-success w-100">Register</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=600"
+                            class="card-img-top event-card-img" alt="Health Camp">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title mb-0">Health Awareness Camp</h5>
+                                <span class="badge bg-danger">July 5</span>
+                            </div>
+                            <p class="card-text text-muted">Free health checkups and awareness session on mental
+                                well-being.</p>
+                            <a href="#" class="btn btn-outline-success w-100">Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCollapse = document.getElementById('sidebarCollapse');
+            if (sidebarCollapse) {
+                sidebarCollapse.addEventListener('click', function () {
+                    sidebar.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

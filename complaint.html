@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - Saylani Campus Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .wrapper {
+            display: flex;
+            width: 100%;
+        }
+
+        #sidebar {
+            width: var(--sidebar-width);
+            background: #fff;
+            min-height: 100vh;
+            transition: all 0.3s;
+            position: fixed;
+            z-index: 1000;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        #sidebar .sidebar-header {
+            padding: 20px;
+            background: color-mix(in srgb, var(--primary-color), white 90%);
+            color: var(--primary-color);
+            border-bottom: 1px solid #eee;
+        }
+
+        #sidebar ul.components {
+            padding: 20px 0;
+        }
+
+        #sidebar ul li {
+            padding: 10px 20px;
+        }
+
+        #sidebar ul li a {
+            padding: 10px;
+            font-size: 1.1em;
+            display: block;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        #sidebar ul li a:hover,
+        #sidebar ul li a.active {
+            color: #fff;
+            background: var(--primary-color);
+        }
+
+        #sidebar ul li a i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        #content {
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                margin-left: -250px;
+            }
+
+            #sidebar.active {
+                margin-left: 0;
+            }
+
+            #content {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h3>Saylani Portal</h3>
+            </div>
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="lost-found.html"><i class="fas fa-search-location"></i> Lost & Found</a>
+                </li>
+                <li>
+                    <a href="complaint.html" class="active"><i class="fas fa-clipboard-list"></i> Complaints</a>
+                </li>
+                <li>
+                    <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+                </li>
+                <li>
+                    <a href="admin.html"><i class="fas fa-user-shield"></i> Admin View</a>
+                </li>
+                <li>
+                    <a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 rounded shadow-sm d-md-none">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card p-4 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-bullhorn fa-2x text-success me-3"></i>
+                            <h3>Submit Complaint</h3>
+                        </div>
+
+                        <form>
+                            <div class="mb-3">
+                                <label for="complaintTitle" class="form-label">Complaint Title</label>
+                                <input type="text" class="form-control" id="complaintTitle"
+                                    placeholder="Brief title of the issue" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category</label>
+                                <select class="form-select" id="category">
+                                    <option selected>Select...</option>
+                                    <option value="facilities">Facilities (AC, Fan, etc.)</option>
+                                    <option value="cleanliness">Cleanliness</option>
+                                    <option value="academic">Academic</option>
+                                    <option value="harassment">Harassment</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" rows="4"
+                                    placeholder="Detailed description of the complaint..."></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="location" class="form-label">Location</label>
+                                <select class="form-select" id="location">
+                                    <option selected>Select Location...</option>
+                                    <option value="lab1">Computer Lab 1</option>
+                                    <option value="lab2">Computer Lab 2</option>
+                                    <option value="hall">Main Hall</option>
+                                    <option value="washroom">Washroom</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label d-block">Urgency</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="urgency" id="low" value="low">
+                                    <label class="form-check-label text-success" for="low"><i
+                                            class="fas fa-circle me-1"></i> Low</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="urgency" id="medium"
+                                        value="medium" checked>
+                                    <label class="form-check-label text-warning" for="medium"><i
+                                            class="fas fa-circle me-1"></i> Medium</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="urgency" id="high" value="high">
+                                    <label class="form-check-label text-danger" for="high"><i
+                                            class="fas fa-circle me-1"></i> High</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">Submit Complaint</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card p-3">
+                        <h5 class="mb-3">My Complaints <small class="text-muted ms-2">Status: All | Category:
+                                All</small></h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Complaint</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>503</td>
+                                        <td>Wi-Fi Not Working</td>
+                                        <td><i class="fas fa-map-marker-alt text-muted small me-1"></i> Lab 2</td>
+                                        <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                        <td><button class="btn btn-sm btn-light"><i
+                                                    class="fas fa-ellipsis-h"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>501</td>
+                                        <td>Leaky Pipe</td>
+                                        <td><i class="fas fa-map-marker-alt text-muted small me-1"></i> Washroom</td>
+                                        <td><span class="badge bg-success">Resolved</span></td>
+                                        <td><button class="btn btn-sm btn-light"><i
+                                                    class="fas fa-ellipsis-h"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>498</td>
+                                        <td>Broken Chair</td>
+                                        <td><i class="fas fa-map-marker-alt text-muted small me-1"></i> Class 4</td>
+                                        <td><span class="badge bg-danger">Low Priority</span></td>
+                                        <td><button class="btn btn-sm btn-light"><i
+                                                    class="fas fa-ellipsis-h"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCollapse = document.getElementById('sidebarCollapse');
+            if (sidebarCollapse) {
+                sidebarCollapse.addEventListener('click', function () {
+                    sidebar.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
